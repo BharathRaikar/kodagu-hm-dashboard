@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0d1117">
+<title>Kodagu HM · Training</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏃</text></svg>">
+<style>
+  :root {
+    --bg: #0d1117; --card: #161b22; --card2: #1c2330; --border: #2d333b;
+    --text: #e6edf3; --dim: #8b949e; --faint: #545d68;
+    --green: #3fb950; --orange: #f0883e; --red: #f85149; --blue: #58a6ff; --purple: #bc8cff; --yellow: #d29922;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: max(env(safe-area-inset-top), 12px) 12px calc(env(safe-area-inset-bottom) + 24px);
+    max-width: 520px; margin: 0 auto; font-size: 15px;
+  }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+  h1 { font-size: 19px; font-weight: 700; }
+  h2 { font-size: 12px; font-weight: 600; color: var(--dim); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 12px; }
+  .hero { display: flex; justify-content: space-between; align-items: center; }
+  .hero .sub { color: var(--dim); font-size: 13px; margin-top: 3px; }
+  .count { text-align: right; }
+  .count .n { font-size: 34px; font-weight: 800; color: var(--orange); line-height: 1; }
+  .count .l { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: .06em; }
+  .badges { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  .badge { font-size: 11px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border); color: var(--dim); }
+  .badge.hl { color: var(--blue); border-color: var(--blue); }
+  .phase { font-size: 12px; color: var(--purple); font-weight: 600; }
+  .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 4px; }
+  .day { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 7px 3px; text-align: center; min-height: 76px; }
+  .day .dn { font-size: 10px; color: var(--faint); text-transform: uppercase; }
+  .day .ic { font-size: 17px; margin: 3px 0; }
+  .day .st { font-size: 13px; font-weight: 700; }
+  .day.done { border-color: var(--green); } .day.done .st { color: var(--green); }
+  .day.missed { border-color: #5a2a2a; } .day.missed .st { color: var(--red); }
+  .day.today { box-shadow: 0 0 0 1.5px var(--blue); }
+  .day .lb { font-size: 8.5px; color: var(--dim); line-height: 1.25; margin-top: 2px; }
+  .focus { margin-top: 12px; padding: 10px 12px; background: var(--card2); border-radius: 10px; font-size: 13px; color: var(--text); }
+  .focus b { color: var(--orange); }
+  .chart { display: flex; align-items: flex-end; gap: 4px; height: 110px; margin-top: 6px; }
+  .bar-wrap { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: 3px; }
+  .bar-track { width: 100%; display: flex; flex-direction: column; justify-content: flex-end; flex: 1; position: relative; }
+  .bar-target { width: 100%; border: 1px dashed var(--faint); border-bottom: none; border-radius: 4px 4px 0 0; position: absolute; bottom: 0; }
+  .bar-actual { width: 100%; background: var(--blue); border-radius: 4px 4px 0 0; position: absolute; bottom: 0; min-height: 2px; }
+  .bar-actual.full { background: var(--green); }
+  .bar-actual.race { background: var(--orange); }
+  .bar-wrap .wl { font-size: 8.5px; color: var(--faint); }
+  .bar-wrap.cur .wl { color: var(--blue); font-weight: 700; }
+  .legend { display: flex; gap: 14px; margin-top: 10px; font-size: 11px; color: var(--dim); }
+  .legend span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .legend .lg-a::before { background: var(--blue); } .legend .lg-t::before { border: 1px dashed var(--faint); width: 7px; height: 7px; }
+  .lr-row { display: flex; gap: 4px; margin-top: 6px; flex-wrap: wrap; }
+  .lr { flex: 1 0 50px; background: var(--card2); border: 1px solid var(--border); border-radius: 9px; padding: 7px 4px; text-align: center; }
+  .lr .v { font-size: 14px; font-weight: 700; } .lr .w { font-size: 9px; color: var(--faint); margin-top: 1px; }
+  .lr.done { border-color: var(--green); } .lr.done .v { color: var(--green); }
+  .lr.race { border-color: var(--orange); } .lr.race .v { color: var(--orange); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; color: var(--faint); font-size: 10px; text-transform: uppercase; letter-spacing: .05em; padding: 4px 6px; }
+  td { padding: 7px 6px; border-top: 1px solid var(--border); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stat { background: var(--card2); border-radius: 10px; padding: 10px 12px; }
+  .stat .v { font-size: 19px; font-weight: 700; } .stat .l { font-size: 11px; color: var(--dim); margin-top: 2px; }
+  .stat .t { font-size: 11px; color: var(--green); margin-top: 1px; }
+  .footer { text-align: center; color: var(--faint); font-size: 11px; margin-top: 16px; }
+  .pace-flag { font-size: 10px; padding: 1px 6px; border-radius: 999px; }
+  .pace-flag.ok { background: #1a3322; color: var(--green); }
+  .pace-flag.hot { background: #3a2417; color: var(--orange); }
+</style>
+</head>
+<body>
+<div id="app">Loading…</div>
+<script>
+const DAYS = ["mon","tue","wed","thu","fri","sat","sun"];
+const DLAB = ["M","T","W","T","F","S","S"];
+const ICONS = { run: "🏃", lift: "🏋️", rest: "😴" };
+
+const fmtPace = (min, km) => {
+  if (!km) return "—";
+  const p = min / km, m = Math.floor(p), s = Math.round((p - m) * 60);
+  return `${m}:${String(s).padStart(2,"0")}/km`;
+};
+const dstr = d => d.toISOString().slice(0,10);
+const monday = d => { const x = new Date(d); const dow = (x.getDay() + 6) % 7; x.setDate(x.getDate() - dow); return x; };
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+
+fetch("data.json?v=" + Date.now()).then(r => r.json()).then(render);
+
+function render(D) {
+  const today = new Date(); today.setHours(0,0,0,0);
+  const race = new Date(D.race.date + "T00:00:00");
+  const daysLeft = Math.max(0, Math.round((race - today) / 864e5));
+  const acts = D.activities.map(a => ({...a, date: new Date(a.d + "T00:00:00")}));
+
+  // weekly aggregates keyed by Monday date-string
+  const wk = {};
+  for (const a of acts) {
+    const k = dstr(monday(a.date));
+    wk[k] = wk[k] || { km: 0, runs: 0, lifts: 0, longest: 0 };
+    if (a.t === "run") { wk[k].km += a.km; wk[k].runs++; wk[k].longest = Math.max(wk[k].longest, a.km); }
+    if (a.t === "lift") wk[k].lifts++;
+  }
+
+  const planStart = new Date(D.planStart + "T00:00:00");
+  const curMon = monday(today);
+  const curWeek = D.weeks.find(w => dstr(curMon) === w.start);
+  const preplan = today < planStart;
+
+  // ----- hero -----
+  let html = `
+  <div class="card">
+    <div class="hero">
+      <div>
+        <h1>🏃 ${D.race.name.replace(" Half Marathon"," HM")}</h1>
+        <div class="sub">${D.race.location} · ${new Date(D.race.date+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"})} · cutoff ${D.race.cutoff}</div>
+      </div>
+      <div class="count"><div class="n">${daysLeft}</div><div class="l">days to go</div></div>
+    </div>
+    <div class="badges">
+      <span class="badge hl">Projected ${D.race.projected}</span>
+      <span class="badge">10K PB ${D.athlete.best10k}</span>
+      <span class="badge">5K PB ${D.athlete.best5k}</span>
+    </div>
+  </div>`;
+
+  // ----- this week -----
+  const weekTitle = preplan
+    ? `Plan starts ${planStart.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"})}`
+    : curWeek ? `Week ${curWeek.n} of 12 · <span class="phase">${curWeek.phase}</span>` : "Off-plan week";
+
+  html += `<div class="card"><h2>This week</h2><div style="font-size:15px;font-weight:600;margin-bottom:10px">${weekTitle}</div><div class="days">`;
+  for (let i = 0; i < 7; i++) {
+    const dayDate = addDays(curMon, i);
+    const slot = D.template[DAYS[i]];
+    const dayActs = acts.filter(a => dstr(a.date) === dstr(dayDate));
+    const hit = slot.type === "rest" ? null
+      : dayActs.some(a => (slot.type === "run" ? a.t === "run" && a.km >= 2 : a.t === "lift" && a.min >= 20));
+    const past = dayDate < today;
+    const isToday = dstr(dayDate) === dstr(today);
+    let cls = "", st = "·";
+    if (slot.type === "rest") { st = "—"; }
+    else if (hit) { cls = "done"; st = "✓"; }
+    else if (past && !preplan) { cls = "missed"; st = "✗"; }
+    if (isToday) cls += " today";
+    let lb = slot.label.split("·")[0].trim();
+    if (slot.type === "run" && DAYS[i] === "sun" && curWeek) lb = `Long ${curWeek.longRun}K`;
+    if (slot.type === "run" && DAYS[i] === "thu" && curWeek) lb = curWeek.quality.split("·")[0];
+    html += `<div class="day ${cls}"><div class="dn">${DLAB[i]}</div><div class="ic">${ICONS[slot.type]}</div><div class="st">${st}</div><div class="lb">${lb}</div></div>`;
+  }
+  html += `</div>`;
+  if (curWeek) html += `<div class="focus">Week target: <b>${curWeek.kmTarget} km</b> · long run <b>${curWeek.longRun} km</b> · Thu: <b>${curWeek.quality}</b> · easy runs HR ≤ <b>${D.athlete.easyHrCeiling}</b></div>`;
+  if (preplan) html += `<div class="focus">Baseline week — plan kicks off Monday with <b>Lower lift</b>. First long run: <b>8 km</b> Sunday.</div>`;
+  html += `</div>`;
+
+  // ----- weekly km chart -----
+  const maxKm = Math.max(...D.weeks.map(w => w.kmTarget)) * 1.1;
+  html += `<div class="card"><h2>Weekly kilometres · plan vs actual</h2><div class="chart">`;
+  for (const w of D.weeks) {
+    const a = wk[w.start] || { km: 0 };
+    const isCur = curWeek && w.n === curWeek.n;
+    const started = new Date(w.start + "T00:00:00") <= today;
+    const pct = Math.min(100, a.km / maxKm * 100);
+    const tpct = w.kmTarget / maxKm * 100;
+    const full = a.km >= w.kmTarget * 0.9;
+    html += `<div class="bar-wrap ${isCur ? "cur" : ""}"><div class="bar-track">
+      <div class="bar-target" style="height:${tpct}%"></div>
+      ${started ? `<div class="bar-actual ${w.n===12?"race":full?"full":""}" style="height:${pct}%"></div>` : ""}
+    </div><div class="wl">W${w.n}</div></div>`;
+  }
+  html += `</div><div class="legend"><span class="lg-a">Actual</span><span class="lg-t">Target</span></div></div>`;
+
+  // ----- long run progression -----
+  html += `<div class="card"><h2>Long run progression (Sundays)</h2><div class="lr-row">`;
+  for (const w of D.weeks) {
+    const a = wk[w.start];
+    const done = a && a.longest >= w.longRun * 0.9;
+    const isRace = w.n === 12;
+    html += `<div class="lr ${done ? "done" : ""} ${isRace ? "race" : ""}">
+      <div class="v">${isRace ? "21.1" : w.longRun}</div>
+      <div class="w">${isRace ? "RACE" : "W" + w.n}${done ? " ✓" : ""}</div></div>`;
+  }
+  html += `</div></div>`;
+
+  // ----- recent runs -----
+  const runs = acts.filter(a => a.t === "run").sort((x,y) => y.date - x.date).slice(0, 6);
+  html += `<div class="card"><h2>Recent runs</h2><table>
+    <tr><th>Date</th><th>Run</th><th class="num">km</th><th class="num">Pace</th><th class="num">RE</th></tr>`;
+  for (const r of runs) {
+    html += `<tr><td>${r.date.toLocaleDateString("en-IN",{day:"numeric",month:"short"})}</td>
+      <td>${r.name || "Run"}</td><td class="num">${r.km.toFixed(1)}</td>
+      <td class="num">${fmtPace(r.min, r.km)}</td><td class="num">${r.re ?? "—"}</td></tr>`;
+  }
+  html += `</table></div>`;
+
+  // ----- training load: last 4 weeks -----
+  html += `<div class="card"><h2>Last 4 weeks · consistency</h2><table>
+    <tr><th>Week</th><th class="num">Runs</th><th class="num">km</th><th class="num">Lifts</th></tr>`;
+  for (let i = 3; i >= 0; i--) {
+    const mk = dstr(addDays(curMon, -7 * i));
+    const a = wk[mk] || { runs: 0, km: 0, lifts: 0 };
+    const lbl = i === 0 ? "This week" : new Date(mk+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+    html += `<tr><td>${lbl}</td><td class="num">${a.runs} <span class="pace-flag ${a.runs>=3?"ok":"hot"}">${a.runs>=3?"on plan":"low"}</span></td>
+      <td class="num">${a.km.toFixed(1)}</td><td class="num">${a.lifts}</td></tr>`;
+  }
+  html += `</table></div>`;
+
+  // ----- body comp -----
+  const b = D.body;
+  html += `<div class="card"><h2>Body composition · Tanita ${new Date(b.testDate+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"})}</h2>
+    <div class="grid2">
+      <div class="stat"><div class="v">${b.bodyFatPct}%</div><div class="l">Body fat (${b.fatMassKg} kg)</div><div class="t">→ ${b.targets.bodyFatPct}% by race</div></div>
+      <div class="stat"><div class="v">${b.muscleMassKg} kg</div><div class="l">Muscle (desirable ≥ ${b.muscleDesirableMin})</div><div class="t">→ hold or build</div></div>
+      <div class="stat"><div class="v">${b.weight} kg</div><div class="l">Weight · BMR ${b.bmr} kcal</div></div>
+      <div class="stat"><div class="v">${new Date(b.nextTest+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"})}</div><div class="l">Next BCA re-test</div><div class="t">fat ↓2 kg, muscle flat = win</div></div>
+    </div>
+  </div>`;
+
+  // ----- nutrition -----
+  html += `<div class="card"><h2>Daily targets</h2>
+    <div class="grid2">
+      <div class="stat"><div class="v">${D.nutrition.kcal}</div><div class="l">kcal (long-run days ${D.nutrition.kcalLongRunDay})</div></div>
+      <div class="stat"><div class="v">${D.nutrition.proteinG} g</div><div class="l">Protein · the non-negotiable</div></div>
+    </div>
+  </div>`;
+
+  html += `<div class="footer">Updated ${new Date(D.generated+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})} · auto-refreshes Sundays · ${D.race.surface}</div>`;
+  document.getElementById("app").innerHTML = html;
+}
+</script>
+</body>
+</html>
