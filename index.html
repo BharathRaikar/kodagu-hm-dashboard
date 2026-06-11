@@ -19,9 +19,10 @@
   body {
     background: var(--bg); color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    padding: max(env(safe-area-inset-top), 12px) 12px calc(env(safe-area-inset-bottom) + 24px);
+    padding: max(env(safe-area-inset-top), 12px) 12px 0;
     max-width: 520px; margin: 0 auto; font-size: 15px;
   }
+  #app { padding-bottom: calc(env(safe-area-inset-bottom) + 86px); }
   .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 12px; }
   h1 { font-size: 19px; font-weight: 700; }
   h2 { font-size: 12px; font-weight: 600; color: var(--dim); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 12px; }
@@ -43,7 +44,7 @@
   .day.missed { border-color: #5a2a2a; } .day.missed .st { color: var(--red); }
   .day.today { box-shadow: 0 0 0 1.5px var(--blue); }
   .day .lb { font-size: 8.5px; color: var(--dim); line-height: 1.25; margin-top: 2px; }
-  .focus { margin-top: 12px; padding: 10px 12px; background: var(--card2); border-radius: 10px; font-size: 13px; color: var(--text); }
+  .focus { margin-top: 12px; padding: 10px 12px; background: var(--card2); border-radius: 10px; font-size: 13px; }
   .focus b { color: var(--orange); }
   .chart { display: flex; align-items: flex-end; gap: 4px; height: 110px; margin-top: 6px; }
   .bar-wrap { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: 3px; }
@@ -70,57 +71,114 @@
   .stat { background: var(--card2); border-radius: 10px; padding: 10px 12px; }
   .stat .v { font-size: 19px; font-weight: 700; } .stat .l { font-size: 11px; color: var(--dim); margin-top: 2px; }
   .stat .t { font-size: 11px; color: var(--green); margin-top: 1px; }
-  .footer { text-align: center; color: var(--faint); font-size: 11px; margin-top: 16px; }
+  .footer { text-align: center; color: var(--faint); font-size: 11px; margin: 16px 0; }
   .pace-flag { font-size: 10px; padding: 1px 6px; border-radius: 999px; }
   .pace-flag.ok { background: #1a3322; color: var(--green); }
   .pace-flag.hot { background: #3a2417; color: var(--orange); }
+  /* tab bar */
+  nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(13,17,23,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 0 calc(env(safe-area-inset-bottom) + 8px); z-index: 10; }
+  nav a { color: var(--faint); text-decoration: none; text-align: center; font-size: 10px; flex: 1; }
+  nav a .i { font-size: 21px; display: block; margin-bottom: 2px; filter: grayscale(1) opacity(.6); }
+  nav a.on { color: var(--blue); } nav a.on .i { filter: none; }
+  /* runs page */
+  .wkcard { border-left: 3px solid var(--border); }
+  .wkcard.cur { border-left-color: var(--blue); }
+  .wkcard.done-w { border-left-color: var(--green); }
+  .wkhead { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .wkhead .t { font-weight: 700; font-size: 15px; }
+  .wkhead .d { font-size: 11px; color: var(--faint); }
+  .sess { display: flex; gap: 10px; padding: 6px 0; border-top: 1px solid var(--border); font-size: 13px; align-items: baseline; }
+  .sess .dy { color: var(--faint); font-size: 11px; width: 30px; flex-shrink: 0; text-transform: uppercase; }
+  .sess .what { flex: 1; }
+  .sess .pace { color: var(--dim); font-size: 11px; }
+  .wknote { margin-top: 8px; font-size: 12px; color: var(--yellow); background: #2a2310; border-radius: 8px; padding: 7px 10px; }
+  .wkstat { font-size: 12px; font-weight: 600; }
+  .wkstat.ok { color: var(--green); } .wkstat.part { color: var(--yellow); } .wkstat.miss { color: var(--red); }
+  /* lifts page */
+  input, select, button { font: inherit; color: var(--text); background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; width: 100%; }
+  input:focus, select:focus { outline: none; border-color: var(--blue); }
+  .frow { display: flex; gap: 8px; margin-bottom: 8px; }
+  .frow > * { flex: 1; min-width: 0; }
+  button.primary { background: var(--blue); color: #04121f; font-weight: 700; border: none; }
+  button.ghost { background: transparent; color: var(--dim); font-size: 12px; padding: 6px 10px; width: auto; }
+  .setline { display: flex; justify-content: space-between; align-items: center; padding: 7px 2px; border-top: 1px solid var(--border); font-size: 13px; }
+  .setline .ex { font-weight: 600; }
+  .setline .meta { color: var(--dim); font-variant-numeric: tabular-nums; }
+  .setline .del { color: var(--red); background: none; border: none; width: auto; padding: 2px 8px; font-size: 15px; }
+  .pr-star { color: var(--yellow); }
+  .daylabel { font-size: 11px; color: var(--purple); font-weight: 700; margin-top: 12px; text-transform: uppercase; letter-spacing: .05em; }
+  .toolrow { display: flex; gap: 8px; justify-content: flex-end; margin-top: 4px; }
 </style>
 </head>
 <body>
 <div id="app">Loading…</div>
+<nav>
+  <a href="#home" id="tab-home"><span class="i">📊</span>Dashboard</a>
+  <a href="#runs" id="tab-runs"><span class="i">🏃</span>Run Plan</a>
+  <a href="#lifts" id="tab-lifts"><span class="i">🏋️</span>Lift Log</a>
+</nav>
 <script>
 const DAYS = ["mon","tue","wed","thu","fri","sat","sun"];
 const DLAB = ["M","T","W","T","F","S","S"];
 const ICONS = { run: "🏃", lift: "🏋️", rest: "😴" };
+const LS_KEY = "kodagu_lifts_v1";
+const EXERCISES = ["Barbell Back Squat","Deadlift","Machine Hack Squat","Leg Press","Calf Raise","Bench Press","Incline DB Press","Overhead Press","Barbell Row","Seated Row","Lat Pulldown","Pull-ups","Face Pull","Biceps Curl","Triceps Pushdown","Ab Crunch Machine","Hanging Knee Raise","Plank"];
+
+let D = null;
 
 const fmtPace = (min, km) => {
   if (!km) return "—";
   const p = min / km, m = Math.floor(p), s = Math.round((p - m) * 60);
   return `${m}:${String(s).padStart(2,"0")}/km`;
 };
-const dstr = d => d.toISOString().slice(0,10);
-const monday = d => { const x = new Date(d); const dow = (x.getDay() + 6) % 7; x.setDate(x.getDate() - dow); return x; };
+const dstr = d => { const x = new Date(d); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0,10); };
+const monday = d => { const x = new Date(d); const dow = (x.getDay() + 6) % 7; x.setDate(x.getDate() - dow); x.setHours(0,0,0,0); return x; };
 const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const dmy = s => new Date(s + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" });
 
-fetch("data.json?v=" + Date.now()).then(r => r.json()).then(render);
+fetch("data.json?v=" + Date.now()).then(r => r.json()).then(j => { D = j; route(); });
+window.addEventListener("hashchange", route);
 
-function render(D) {
-  const today = new Date(); today.setHours(0,0,0,0);
-  const race = new Date(D.race.date + "T00:00:00");
-  const daysLeft = Math.max(0, Math.round((race - today) / 864e5));
-  const acts = D.activities.map(a => ({...a, date: new Date(a.d + "T00:00:00")}));
+function route() {
+  if (!D) return;
+  const page = (location.hash || "#home").slice(1);
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.id === "tab-" + page));
+  window.scrollTo(0, 0);
+  if (page === "runs") renderRuns();
+  else if (page === "lifts") renderLifts();
+  else renderHome();
+}
 
-  // weekly aggregates keyed by Monday date-string
+/* ---------- shared computations ---------- */
+function weekAgg() {
   const wk = {};
-  for (const a of acts) {
-    const k = dstr(monday(a.date));
+  for (const a of D.activities) {
+    const k = dstr(monday(new Date(a.d + "T00:00:00")));
     wk[k] = wk[k] || { km: 0, runs: 0, lifts: 0, longest: 0 };
     if (a.t === "run") { wk[k].km += a.km; wk[k].runs++; wk[k].longest = Math.max(wk[k].longest, a.km); }
     if (a.t === "lift") wk[k].lifts++;
   }
+  return wk;
+}
 
+/* ================= DASHBOARD ================= */
+function renderHome() {
+  const today = new Date(); today.setHours(0,0,0,0);
+  const race = new Date(D.race.date + "T00:00:00");
+  const daysLeft = Math.max(0, Math.round((race - today) / 864e5));
+  const acts = D.activities.map(a => ({...a, date: new Date(a.d + "T00:00:00")}));
+  const wk = weekAgg();
   const planStart = new Date(D.planStart + "T00:00:00");
   const curMon = monday(today);
   const curWeek = D.weeks.find(w => dstr(curMon) === w.start);
   const preplan = today < planStart;
 
-  // ----- hero -----
   let html = `
   <div class="card">
     <div class="hero">
       <div>
         <h1>🏃 ${D.race.name.replace(" Half Marathon"," HM")}</h1>
-        <div class="sub">${D.race.location} · ${new Date(D.race.date+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"})} · cutoff ${D.race.cutoff}</div>
+        <div class="sub">${D.race.location} · ${dmy(D.race.date)} · cutoff ${D.race.cutoff}</div>
       </div>
       <div class="count"><div class="n">${daysLeft}</div><div class="l">days to go</div></div>
     </div>
@@ -131,7 +189,6 @@ function render(D) {
     </div>
   </div>`;
 
-  // ----- this week -----
   const weekTitle = preplan
     ? `Plan starts ${planStart.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"})}`
     : curWeek ? `Week ${curWeek.n} of 12 · <span class="phase">${curWeek.phase}</span>` : "Off-plan week";
@@ -160,7 +217,6 @@ function render(D) {
   if (preplan) html += `<div class="focus">Baseline week — plan kicks off Monday with <b>Lower lift</b>. First long run: <b>8 km</b> Sunday.</div>`;
   html += `</div>`;
 
-  // ----- weekly km chart -----
   const maxKm = Math.max(...D.weeks.map(w => w.kmTarget)) * 1.1;
   html += `<div class="card"><h2>Weekly kilometres · plan vs actual</h2><div class="chart">`;
   for (const w of D.weeks) {
@@ -177,7 +233,6 @@ function render(D) {
   }
   html += `</div><div class="legend"><span class="lg-a">Actual</span><span class="lg-t">Target</span></div></div>`;
 
-  // ----- long run progression -----
   html += `<div class="card"><h2>Long run progression (Sundays)</h2><div class="lr-row">`;
   for (const w of D.weeks) {
     const a = wk[w.start];
@@ -189,7 +244,6 @@ function render(D) {
   }
   html += `</div></div>`;
 
-  // ----- recent runs -----
   const runs = acts.filter(a => a.t === "run").sort((x,y) => y.date - x.date).slice(0, 6);
   html += `<div class="card"><h2>Recent runs</h2><table>
     <tr><th>Date</th><th>Run</th><th class="num">km</th><th class="num">Pace</th><th class="num">RE</th></tr>`;
@@ -200,30 +254,27 @@ function render(D) {
   }
   html += `</table></div>`;
 
-  // ----- training load: last 4 weeks -----
   html += `<div class="card"><h2>Last 4 weeks · consistency</h2><table>
     <tr><th>Week</th><th class="num">Runs</th><th class="num">km</th><th class="num">Lifts</th></tr>`;
   for (let i = 3; i >= 0; i--) {
     const mk = dstr(addDays(curMon, -7 * i));
     const a = wk[mk] || { runs: 0, km: 0, lifts: 0 };
-    const lbl = i === 0 ? "This week" : new Date(mk+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+    const lbl = i === 0 ? "This week" : dmy(mk);
     html += `<tr><td>${lbl}</td><td class="num">${a.runs} <span class="pace-flag ${a.runs>=3?"ok":"hot"}">${a.runs>=3?"on plan":"low"}</span></td>
       <td class="num">${a.km.toFixed(1)}</td><td class="num">${a.lifts}</td></tr>`;
   }
   html += `</table></div>`;
 
-  // ----- body comp -----
   const b = D.body;
-  html += `<div class="card"><h2>Body composition · Tanita ${new Date(b.testDate+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"})}</h2>
+  html += `<div class="card"><h2>Body composition · Tanita ${dmy(b.testDate)}</h2>
     <div class="grid2">
       <div class="stat"><div class="v">${b.bodyFatPct}%</div><div class="l">Body fat (${b.fatMassKg} kg)</div><div class="t">→ ${b.targets.bodyFatPct}% by race</div></div>
       <div class="stat"><div class="v">${b.muscleMassKg} kg</div><div class="l">Muscle (desirable ≥ ${b.muscleDesirableMin})</div><div class="t">→ hold or build</div></div>
       <div class="stat"><div class="v">${b.weight} kg</div><div class="l">Weight · BMR ${b.bmr} kcal</div></div>
-      <div class="stat"><div class="v">${new Date(b.nextTest+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"})}</div><div class="l">Next BCA re-test</div><div class="t">fat ↓2 kg, muscle flat = win</div></div>
+      <div class="stat"><div class="v">${dmy(b.nextTest)}</div><div class="l">Next BCA re-test</div><div class="t">fat ↓2 kg, muscle flat = win</div></div>
     </div>
   </div>`;
 
-  // ----- nutrition -----
   html += `<div class="card"><h2>Daily targets</h2>
     <div class="grid2">
       <div class="stat"><div class="v">${D.nutrition.kcal}</div><div class="l">kcal (long-run days ${D.nutrition.kcalLongRunDay})</div></div>
@@ -231,8 +282,175 @@ function render(D) {
     </div>
   </div>`;
 
-  html += `<div class="footer">Updated ${new Date(D.generated+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})} · auto-refreshes Sundays · ${D.race.surface}</div>`;
+  html += `<div class="footer">Updated ${dmy(D.generated)} · auto-refreshes Sundays · ${D.race.surface}</div>`;
   document.getElementById("app").innerHTML = html;
+}
+
+/* ================= RUN PLAN ================= */
+function renderRuns() {
+  const today = new Date(); today.setHours(0,0,0,0);
+  const curMon = monday(today);
+  const wk = weekAgg();
+  const p = D.paces;
+
+  let html = `<div class="card">
+    <h2>Pace guide</h2>
+    <table>
+      <tr><td>Easy / long run</td><td class="num">${p.easy}</td></tr>
+      <tr><td>Tempo</td><td class="num">${p.tempo}</td></tr>
+      <tr><td>400m repeats</td><td class="num">${p.repeats}</td></tr>
+      <tr><td>Race pace (21.1K)</td><td class="num">${p.race}</td></tr>
+    </table>
+    <div class="focus" style="margin-top:10px">Rule #1: easy means <b>HR ≤ ${D.athlete.easyHrCeiling}</b>. Slower than ${p.easy.split("–")[1] || p.easy} is fine. Walk breaks are fine.</div>
+  </div>
+  <div class="focus" style="margin-bottom:12px">🔄 This schedule adapts: every Sunday the week ahead is adjusted based on what you actually ran — missed long runs repeat instead of progressing.</div>`;
+
+  for (const w of D.weeks) {
+    const wstart = new Date(w.start + "T00:00:00");
+    const a = wk[w.start];
+    const isCur = dstr(curMon) === w.start;
+    const past = addDays(wstart, 7) <= today;
+    const isRace = w.n === 12;
+    let status = "";
+    let cardCls = "";
+    if (isCur) cardCls = "cur";
+    if (past && a) {
+      const pct = a.km / w.kmTarget;
+      if (pct >= 0.9) { status = `<span class="wkstat ok">✓ ${a.km.toFixed(1)} km</span>`; cardCls = "done-w"; }
+      else if (pct >= 0.5) { status = `<span class="wkstat part">◐ ${a.km.toFixed(1)} / ${w.kmTarget} km</span>`; }
+      else { status = `<span class="wkstat miss">✗ ${a.km.toFixed(1)} / ${w.kmTarget} km</span>`; }
+    } else if (past) {
+      status = `<span class="wkstat miss">✗ missed</span>`;
+    } else if (isCur && a) {
+      status = `<span class="wkstat">${a.km.toFixed(1)} / ${w.kmTarget} km</span>`;
+    }
+
+    html += `<div class="card wkcard ${cardCls}">
+      <div class="wkhead">
+        <div class="t">Week ${w.n} <span class="phase">· ${w.phase}</span></div>
+        <div>${status}<span class="d" style="margin-left:8px">${dmy(w.start)}</span></div>
+      </div>
+      <div class="sess"><span class="dy">Tue</span><span class="what">Easy ${w.n <= 2 ? 5 : w.n >= 11 ? 4 : 5}–${w.n >= 5 && w.n <= 10 ? 6 : 5} km</span><span class="pace">${p.easy} · HR ≤ ${D.athlete.easyHrCeiling}</span></div>
+      <div class="sess"><span class="dy">Thu</span><span class="what">${w.quality}</span><span class="pace">${w.quality.toLowerCase().includes("tempo") ? p.tempo : w.quality.includes("400") ? p.repeats : p.easy}</span></div>
+      <div class="sess"><span class="dy">Sun</span><span class="what"><b>${isRace ? "🏁 RACE · 21.1 km" : "Long run " + w.longRun + " km"}</b></span><span class="pace">${isRace ? p.race : p.easy + " (AM)"}</span></div>
+      ${w.note ? `<div class="wknote">📝 ${w.note}</div>` : ""}
+    </div>`;
+  }
+  html += `<div class="footer">Adjusted automatically each Sunday from Strava data</div>`;
+  document.getElementById("app").innerHTML = html;
+}
+
+/* ================= LIFT LOG ================= */
+function loadLifts() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  // seed with known PRs from Strava notes (Apr 3, 2026)
+  const seed = [
+    { d: "2026-04-03", ex: "Barbell Back Squat", kg: 50, sets: 1, reps: 5 },
+    { d: "2026-04-03", ex: "Deadlift", kg: 80, sets: 1, reps: 5 }
+  ];
+  localStorage.setItem(LS_KEY, JSON.stringify(seed));
+  return seed;
+}
+function saveLifts(list) { localStorage.setItem(LS_KEY, JSON.stringify(list)); }
+
+function renderLifts() {
+  const lifts = loadLifts();
+  const bests = {};
+  for (const l of lifts) if (!bests[l.ex] || l.kg > bests[l.ex]) bests[l.ex] = l.kg;
+
+  const todayStr = dstr(new Date());
+  let html = `<div class="card">
+    <h2>Log a lift</h2>
+    <div class="frow"><input type="date" id="f-date" value="${todayStr}"></div>
+    <div class="frow">
+      <input list="exlist" id="f-ex" placeholder="Exercise" autocomplete="off">
+      <datalist id="exlist">${EXERCISES.map(e => `<option value="${e}">`).join("")}</datalist>
+    </div>
+    <div class="frow">
+      <input type="number" id="f-kg" placeholder="kg" inputmode="decimal" step="0.5" min="0">
+      <input type="number" id="f-sets" placeholder="sets" inputmode="numeric" min="1">
+      <input type="number" id="f-reps" placeholder="reps" inputmode="numeric" min="1">
+    </div>
+    <button class="primary" onclick="addLift()">Add set ＋</button>
+    <div id="f-msg" style="font-size:12px;color:var(--green);margin-top:6px"></div>
+  </div>`;
+
+  // personal bests
+  const bestRows = Object.entries(bests).sort((a,b) => b[1] - a[1]);
+  if (bestRows.length) {
+    html += `<div class="card"><h2>Personal bests (heaviest)</h2><table>`;
+    for (const [ex, kg] of bestRows) html += `<tr><td>${ex}</td><td class="num"><b>${kg} kg</b></td></tr>`;
+    html += `</table></div>`;
+  }
+
+  // history grouped by date, newest first
+  const byDate = {};
+  for (let i = 0; i < lifts.length; i++) (byDate[lifts[i].d] = byDate[lifts[i].d] || []).push({ ...lifts[i], idx: i });
+  const dates = Object.keys(byDate).sort().reverse().slice(0, 14);
+  html += `<div class="card"><h2>History</h2>`;
+  if (!dates.length) html += `<div style="color:var(--dim);font-size:13px">No lifts logged yet.</div>`;
+  for (const d of dates) {
+    html += `<div class="daylabel">${new Date(d+"T00:00:00").toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"})}</div>`;
+    for (const l of byDate[d]) {
+      const isPB = l.kg === bests[l.ex] && l.kg > 0;
+      html += `<div class="setline">
+        <span class="ex">${l.ex}${isPB ? ' <span class="pr-star">★</span>' : ""}</span>
+        <span class="meta">${l.kg} kg × ${l.sets}×${l.reps}</span>
+        <button class="del" onclick="delLift(${l.idx})">✕</button>
+      </div>`;
+    }
+  }
+  html += `<div class="toolrow">
+    <button class="ghost" onclick="exportLifts()">📤 Export / backup</button>
+    <button class="ghost" onclick="importLifts()">📥 Import</button>
+  </div></div>
+  <div class="footer">Stored on this device · use Export to back up or share with Claude for analysis</div>`;
+  document.getElementById("app").innerHTML = html;
+}
+
+function addLift() {
+  const d = document.getElementById("f-date").value;
+  const ex = document.getElementById("f-ex").value.trim();
+  const kg = parseFloat(document.getElementById("f-kg").value);
+  const sets = parseInt(document.getElementById("f-sets").value);
+  const reps = parseInt(document.getElementById("f-reps").value);
+  if (!d || !ex || isNaN(kg) || isNaN(sets) || isNaN(reps)) {
+    document.getElementById("f-msg").textContent = "Fill exercise, kg, sets and reps";
+    document.getElementById("f-msg").style.color = "var(--red)";
+    return;
+  }
+  const lifts = loadLifts();
+  const wasBest = Math.max(0, ...lifts.filter(l => l.ex === ex).map(l => l.kg));
+  lifts.push({ d, ex, kg, sets, reps });
+  saveLifts(lifts);
+  renderLifts();
+  const msg = document.getElementById("f-msg");
+  msg.textContent = kg > wasBest && wasBest > 0 ? `Saved — new PB on ${ex}! 🎉 (was ${wasBest} kg)` : "Saved ✓";
+  msg.style.color = "var(--green)";
+}
+function delLift(idx) {
+  const lifts = loadLifts();
+  lifts.splice(idx, 1);
+  saveLifts(lifts);
+  renderLifts();
+}
+function exportLifts() {
+  const data = JSON.stringify(loadLifts(), null, 1);
+  if (navigator.share) navigator.share({ title: "Lift log", text: data }).catch(() => {});
+  else { navigator.clipboard.writeText(data); alert("Copied lift log JSON to clipboard"); }
+}
+function importLifts() {
+  const t = prompt("Paste lift log JSON:");
+  if (!t) return;
+  try {
+    const arr = JSON.parse(t);
+    if (!Array.isArray(arr)) throw 0;
+    saveLifts(arr);
+    renderLifts();
+  } catch (e) { alert("Invalid JSON"); }
 }
 </script>
 </body>

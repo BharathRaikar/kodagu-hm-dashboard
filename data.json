@@ -33,6 +33,12 @@
     "kcalLongRunDay": "~2100 (maintenance)",
     "proteinG": "105–130"
   },
+  "paces": {
+    "easy": "8:30–9:00/km",
+    "tempo": "7:15–7:30/km",
+    "repeats": "2:50–3:00 per 400m · 90s rest",
+    "race": "8:00–8:30/km"
+  },
   "planStart": "2026-06-15",
   "weeks": [
     { "n": 1,  "start": "2026-06-15", "phase": "Base",  "longRun": 8,    "kmTarget": 18, "quality": "Easy 5K + 4×20s strides" },
