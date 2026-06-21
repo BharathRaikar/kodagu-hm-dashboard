@@ -1,5 +1,5 @@
 {
-  "generated": "2026-06-19",
+  "generated": "2026-06-21",
   "race": {
     "name": "Kodagu Monsoon Half Marathon",
     "date": "2026-09-06",
@@ -101,6 +101,8 @@
     { "d": "2026-06-15", "t": "lift", "km": 0, "min": 52.5, "re": 8 },
     { "d": "2026-06-16", "t": "run", "km": 5.01, "min": 41.7, "re": 59, "name": "Morning 5K" },
     { "d": "2026-06-17", "t": "lift", "km": 0, "min": 48.9, "re": 10 },
-    { "d": "2026-06-18", "t": "run", "km": 5.01, "min": 43.5, "re": 52, "name": "Morning 5K · 9 PRs" }
+    { "d": "2026-06-18", "t": "run", "km": 5.01, "min": 43.5, "re": 52, "name": "Morning 5K · 9 PRs" },
+    { "d": "2026-06-20", "t": "lift", "km": 0, "min": 49.2, "re": 9 },
+    { "d": "2026-06-21", "t": "run", "km": 7.0, "min": 54.8, "re": 94, "name": "Long run (7K — foot cramps)" }
   ]
 }
